@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Budget Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Monthly Budget Planner</h1>
+      <p>Track income, expenses, budgets and savings goals.</p>
+    </div>
+    <div class="toolbar">
+      <input id="monthPicker" type="month" aria-label="Choose month">
+      <button id="copyBudgetBtn" class="secondary">Copy last month's budget</button>
+      <button id="exportBtn" class="secondary">Export CSV</button>
+      <button id="printBtn" class="secondary">Print</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-grid" aria-label="Monthly summary">
+      <article class="summary-card"><span>Total income</span><strong id="totalIncome">₹0</strong></article>
+      <article class="summary-card"><span>Total expenses</span><strong id="totalExpense">₹0</strong></article>
+      <article class="summary-card"><span>Net savings</span><strong id="netSavings">₹0</strong></article>
+      <article class="summary-card"><span>Planned budget</span><strong id="plannedBudget">₹0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Budget alerts</h2><span class="muted">Alerts appear at your chosen threshold.</span></div>
+      <div id="alerts" class="alerts"><p class="empty">No alerts for this month.</p></div>
+    </section>
+
+    <section class="two-column">
+      <section class="panel">
+        <h2>Income</h2>
+        <form id="incomeForm" class="entry-form">
+          <input id="incomeSource" placeholder="Income source (e.g. Salary)" required>
+          <input id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="Amount (₹)" required>
+          <input id="incomeDate" type="date" required>
+          <button type="submit">Add income</button>
+        </form>
+        <div id="incomeList" class="transaction-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Expenses</h2>
+        <form id="expenseForm" class="entry-form">
+          <input id="expenseDescription" placeholder="Description" required>
+          <select id="expenseCategory" aria-label="Expense category">
+            <option>Food</option><option>Rent</option><option>Transport</option>
+            <option>Bills</option><option>Health</option><option>Entertainment</option><option>Other</option>
+          </select>
+          <input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Amount (₹)" required>
+          <input id="expenseDate" type="date" required>
+          <select id="paymentMethod" aria-label="Payment method">
+            <option>UPI</option><option>Cash</option><option>Card</option><option>Bank transfer</option>
+          </select>
+          <button type="submit">Add expense</button>
+        </form>
+        <div class="list-tools"><input id="searchTransactions" placeholder="Search transactions..."></div>
+        <div id="expenseList" class="transaction-list"></div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Budget by category</h2><span class="muted">Set planned amounts and alert threshold.</span></div>
+      <div class="budget-settings">
+        <label>Overall limit (₹)<input id="overallLimit" type="number" min="0" step="1" value="16000"></label>
+        <label>Alert at (%)<input id="alertThreshold" type="number" min="1" max="100" value="80"></label>
+        <input id="newCategory" placeholder="New category">
+        <button id="addCategoryBtn" type="button">Add category</button>
+      </div>
+      <div id="budgetTable" class="budget-table"></div>
+    </section>
+
+    <section class="two-column">
+      <section class="panel">
+        <h2>Planned vs actual</h2>
+        <canvas id="budgetChart" height="230"></canvas>
+      </section>
+      <section class="panel">
+        <h2>Savings goals</h2>
+        <form id="goalForm" class="entry-form">
+          <input id="goalName" placeholder="Goal name" required>
+          <input id="goalTarget" type="number" min="1" step="0.01" placeholder="Target (₹)" required>
+          <input id="goalDate" type="date" required>
+          <button type="submit">Add goal</button>
+        </form>
+        <div id="goalList" class="goal-list"></div>
+      </section>
+    </section>
+    <p class="footnote">Prototype data is saved in this browser using local storage. It is not connected to a cloud database.</p>
+  </main>
+</body>
+</html>
