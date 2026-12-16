@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+:root { font-family: Arial, Helvetica, sans-serif; color: #18352e; background: #f3f6f4; }
+body { margin: 0; }
+.topbar { background: #064b3b; color: white; padding: 22px max(5vw, 20px); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+h1 { margin: 0 0 5px; font-size: 25px; }
+.topbar p { margin: 0; color: #d1e5dd; font-size: 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.container { width: min(1180px, 94%); margin: 24px auto 50px; }
+button { border: 0; border-radius: 7px; background: #16a36d; color: white; padding: 10px 14px; cursor: pointer; font-weight: 700; }
+button:hover { filter: brightness(.94); }
+button.secondary { background: #e7f0ec; color: #164c3d; }
+input, select { min-width: 0; border: 1px solid #d5dfda; border-radius: 6px; padding: 10px; background: white; color: #243b34; font: inherit; }
+.summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.summary-card, .panel { background: white; border-radius: 11px; padding: 18px; box-shadow: 0 2px 10px #173d2b0b; }
+.summary-card span { display: block; color: #73837c; font-size: 13px; margin-bottom: 9px; }
+.summary-card strong { font-size: 23px; }
+#netSavings { color: #159b68; }
+.panel { margin-bottom: 18px; }
+h2 { margin: 0 0 15px; font-size: 18px; }
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.muted, .empty { color: #82918a; font-size: 13px; }
+.alerts { display: grid; gap: 8px; }
+.alert { padding: 11px 13px; border-radius: 7px; background: #fff4d9; color: #79551b; font-size: 14px; }
+.alert.danger { background: #ffe5e2; color: #983b31; }
+.two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.two-column .panel { min-width: 0; }
+.entry-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.entry-form button { grid-column: 1 / -1; }
+.transaction-list, .goal-list { display: grid; gap: 8px; }
+.transaction { display: flex; justify-content: space-between; gap: 12px; align-items: center; border-top: 1px solid #edf1ee; padding: 10px 0; font-size: 14px; }
+.transaction small { display: block; color: #84918b; margin-top: 3px; }
+.delete-btn { background: #fcebea; color: #a33c35; padding: 6px 9px; }
+.list-tools { margin-bottom: 8px; }
+.list-tools input { width: 100%; }
+.budget-settings { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+.budget-settings label { display: grid; gap: 5px; color: #75847d; font-size: 12px; }
+.budget-settings input { width: 135px; }
+.budget-settings #newCategory { width: 180px; }
+.budget-row { display: grid; grid-template-columns: minmax(90px, 1fr) 120px 95px 95px minmax(100px, 1.3fr) 32px; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid #edf1ee; font-size: 13px; }
+.budget-row input { width: 100%; padding: 8px; }
+.progress-track { height: 9px; background: #e8efeb; border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background: #22a875; }
+.progress-fill.warning { background: #e9b54a; }
+.goal { border-top: 1px solid #edf1ee; padding: 12px 0; }
+.goal-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+.goal-meta { color: #78877f; font-size: 12px; margin: 5px 0 9px; }
+.goal-add { display: flex; gap: 8px; margin-top: 9px; }
+.goal-add input { flex: 1; }
+.footnote { text-align: center; color: #8a9690; font-size: 12px; }
+@media (max-width: 800px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } .two-column { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .entry-form { grid-template-columns: 1fr; } .budget-row { grid-template-columns: 1fr 1fr; } .budget-row .progress-track { grid-column: 1 / -1; } .toolbar { width: 100%; } .toolbar > * { flex: 1; } }
+@media print { .toolbar, form, button, .list-tools, .budget-settings { display: none !important; } body { background: white; } .panel, .summary-card { box-shadow: none; border: 1px solid #ddd; } }
